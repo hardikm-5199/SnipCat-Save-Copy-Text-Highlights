@@ -1,0 +1,31 @@
+{
+    "manifest_version": 3,
+    "name": "SnipCat – Save & Copy Text Highlights",
+    "short_name": "SnipCat",
+    "description": "Highlight any text on a page, save it, and copy all snippets at once.",
+    "version": "1.0.0",
+    "author": "Hardik Modi",
+    "homepage_url": "https://github.com/hardikm-5199",
+    "action": {
+      "default_icon": {
+        "16": "icons/icon16.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+      },
+      "default_title": "SnipCat – Save & Copy Text Highlights"
+    },
+    "icons": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "permissions": ["storage"],
+    "content_scripts": [
+      {
+        "matches": ["<all_urls>"],
+        "js": ["content.js"],
+        "css": ["styles.css"]
+      }
+    ]
+  }
+  

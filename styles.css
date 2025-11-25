@@ -1,0 +1,90 @@
+#ts-toolbar {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(34, 34, 34, 0.85); /* Semi-transparent */
+    color: white;
+    padding: 12px;
+    border-radius: 12px;
+    z-index: 9999;
+    font-family: sans-serif;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    max-width: 320px;
+    font-size: 14px;
+  }
+  
+  #ts-toolbar button {
+    margin: 5px 4px;
+    padding: 6px 10px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  
+  #ts-toolbar button:hover {
+    background: #45a049;
+  }
+  
+  #ts-preview {
+    margin-top: 10px;
+    max-height: 200px;
+    overflow-y: auto;
+    background: rgba(51, 51, 51, 0.9);
+    padding: 8px;
+    border-radius: 6px;
+    list-style: none;
+  }
+  
+  #ts-preview li {
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #eee;
+  }
+  
+  .ts-delete {
+    background: transparent;
+    color: #f88;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 8px;
+  }
+  #ts-filename {
+    padding: 4px;
+    font-size: 14px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin-bottom: 6px;
+    width: 90%;
+    display: block;
+  }
+  /* Hide toolbar if class is present */
+.ts-hidden {
+  display: none !important;
+}
+
+/* Toggle button styling */
+#ts-toggle-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #2c2c2c;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 10000;
+  box-shadow: 0 0 8px rgba(0,0,0,0.4);
+}
+
+  
+  
