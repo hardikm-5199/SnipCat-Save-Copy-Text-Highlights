@@ -57,11 +57,13 @@ function createToggleButton(toolbar) {
   const toggleBtn = document.createElement("button");
   toggleBtn.id = "ts-toggle-btn";
   toggleBtn.textContent = "🐾";
+  toggleBtn.title = "Drag to move · Click to open SnipCat";
   document.body.appendChild(toggleBtn);
 
-  toggleBtn.onclick = () => {
-    toolbar.classList.toggle("ts-hidden");
-  };
+  makeDraggable(toggleBtn, {
+    storageKey: "toggleBtnPosition",
+    onClick: () => toolbar.classList.toggle("ts-hidden"),
+  });
 }
 
 // Save current selection
@@ -166,6 +168,82 @@ function loadFromStorage() {
       savedSnippets = result.snippets;
       updatePreviewList();
     }
+  });
+}
+
+// Drag floating elements; short movement = click, longer = drag
+function makeDraggable(element, { onClick, storageKey }) {
+  let activePointerId = null;
+  let startX = 0;
+  let startY = 0;
+  let offsetX = 0;
+  let offsetY = 0;
+  let didDrag = false;
+  const DRAG_THRESHOLD = 6;
+
+  function setPosition(left, top) {
+    const rect = element.getBoundingClientRect();
+    const x = Math.max(0, Math.min(left, window.innerWidth - rect.width));
+    const y = Math.max(0, Math.min(top, window.innerHeight - rect.height));
+    element.style.left = `${x}px`;
+    element.style.top = `${y}px`;
+    element.style.right = "auto";
+    element.style.bottom = "auto";
+  }
+
+  function persistPosition() {
+    const rect = element.getBoundingClientRect();
+    chrome.storage.local.set({ [storageKey]: { left: rect.left, top: rect.top } });
+  }
+
+  chrome.storage.local.get([storageKey], (result) => {
+    const pos = result[storageKey];
+    if (pos && typeof pos.left === "number" && typeof pos.top === "number") {
+      setPosition(pos.left, pos.top);
+    }
+  });
+
+  element.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    activePointerId = e.pointerId;
+    didDrag = false;
+    startX = e.clientX;
+    startY = e.clientY;
+    const rect = element.getBoundingClientRect();
+    offsetX = e.clientX - rect.left;
+    offsetY = e.clientY - rect.top;
+    element.setPointerCapture(e.pointerId);
+    element.style.cursor = "grabbing";
+  });
+
+  element.addEventListener("pointermove", (e) => {
+    if (e.pointerId !== activePointerId) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    if (!didDrag && Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
+    didDrag = true;
+    setPosition(e.clientX - offsetX, e.clientY - offsetY);
+  });
+
+  function endPointer(e) {
+    if (e.pointerId !== activePointerId) return;
+    activePointerId = null;
+    element.releasePointerCapture(e.pointerId);
+    element.style.cursor = "grab";
+    if (didDrag) {
+      persistPosition();
+    } else if (onClick) {
+      onClick();
+    }
+    didDrag = false;
+  }
+
+  element.addEventListener("pointerup", endPointer);
+  element.addEventListener("pointercancel", endPointer);
+
+  window.addEventListener("resize", () => {
+    const rect = element.getBoundingClientRect();
+    setPosition(rect.left, rect.top);
   });
 }
 

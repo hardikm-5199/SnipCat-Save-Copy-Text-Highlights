@@ -3,7 +3,7 @@
     "name": "SnipCat – Save & Copy Text Highlights",
     "short_name": "SnipCat",
     "description": "Highlight any text on a page, save it, and copy all snippets at once.",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "Hardik Modi",
     "homepage_url": "https://github.com/hardikm-5199",
     "action": {
